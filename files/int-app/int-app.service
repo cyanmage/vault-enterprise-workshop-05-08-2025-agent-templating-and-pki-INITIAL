@@ -1,0 +1,16 @@
+[Unit]
+Description=Simple Example Service That Displays Vault Secrets and Uses SSL/TLS
+After=network.target
+
+[Install]
+WantedBy=multi-user.target
+
+[Service]
+Type=simple
+ExecStart=/opt/vcdl/files/int-app/int-app
+WorkingDirectory=/opt/vcdl/files/int-app
+Restart=always
+RestartSec=5
+StandardOutput=syslog
+StandardError=syslog
+SyslogIdentifier=%n

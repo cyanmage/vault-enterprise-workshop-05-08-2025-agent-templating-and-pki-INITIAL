@@ -1,0 +1,16 @@
+[Unit]
+Description=Simple Example Service That Displays Vault Secrets and Uses SSL/TLS in a Pseudo-Production Environment
+After=network.target
+
+[Install]
+WantedBy=multi-user.target
+
+[Service]
+Type=simple
+ExecStart=/opt/vcdl/files/prod-app/prod-app
+WorkingDirectory=/opt/vcdl/files/prod-app
+Restart=always
+RestartSec=5
+StandardOutput=syslog
+StandardError=syslog
+SyslogIdentifier=%n

@@ -1,0 +1,16 @@
+[Unit]
+Description=Simple Example Service That Displays Vault Secrets
+After=network.target
+
+[Install]
+WantedBy=multi-user.target
+
+[Service]
+Type=simple
+ExecStart=/opt/vcdl/files/dev-app/dev-app
+WorkingDirectory=/opt/vcdl/files/dev-app
+Restart=always
+RestartSec=5
+StandardOutput=syslog
+StandardError=syslog
+SyslogIdentifier=%n
